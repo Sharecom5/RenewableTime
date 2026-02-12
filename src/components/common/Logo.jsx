@@ -12,7 +12,7 @@ const Logo = ({ className = '' }) => {
                 className="h-10 w-auto object-contain rounded-lg group-hover:scale-105 transition-transform"
             />
             <span className="text-xl font-bold tracking-tight text-gray-900 dark:text-white">
-                Renewable<span className="text-green-600">Time</span>
+                The Bharat<span className="text-red-600">Mirror</span>
             </span>
         </Link>
     );

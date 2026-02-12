@@ -7,12 +7,13 @@ import clsx from 'clsx';
 
 const NAV_ITEMS = [
     { label: 'Home', path: '/' },
-    { label: 'News', path: '/news' },
-    { label: 'Solar', path: '/category/solar' },
-    { label: 'Wind', path: '/category/wind' },
-    { label: 'EV', path: '/category/ev' },
-    { label: 'Grid', path: '/category/grid' },
-    { label: 'Policy', path: '/category/policy' },
+    { label: 'India', path: '/category/india' },
+    { label: 'World', path: '/category/world' },
+    { label: 'Politics', path: '/category/politics' },
+    { label: 'Business', path: '/category/business' },
+    { label: 'Tech', path: '/category/technology' },
+    { label: 'Sports', path: '/category/sports' },
+    { label: 'Entertainment', path: '/category/entertainment' },
 ];
 
 const Header = () => {

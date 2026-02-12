@@ -41,7 +41,7 @@ const FeaturedGrid = ({ mainPost, sidePosts }) => {
 
             {/* Side List (Right 1/3) - Vertical Stack of 3 items */}
             <div className="lg:col-span-1 flex flex-col gap-4 h-full">
-                {sidePosts.map((post, index) => (
+                {sidePosts.map((post) => (
                     <Link key={post.id} to={`/article/${post.id}`} className="group flex gap-4 p-4 bg-white dark:bg-gray-800 rounded-xl shadow-sm hover:shadow-lg transition-all border border-gray-100 dark:border-gray-700 flex-1 items-center">
                         <div className="w-24 h-24 flex-shrink-0 rounded-lg overflow-hidden relative shadow-inner">
                             <img src={post.image} alt={post.title} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
