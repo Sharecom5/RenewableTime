@@ -22,7 +22,7 @@ const HeroSection = ({ post }) => {
                         {post.category}
                     </span>
                     <h1 className="text-3xl md:text-5xl font-bold mb-4 leading-tight drop-shadow-sm text-white">
-                        <Link to={`/article/${post.id}`} className="hover:text-green-300 transition-colors">
+                        <Link to={`/news/${post.id}`} className="hover:text-green-300 transition-colors">
                             {post.title}
                         </Link>
                     </h1>
@@ -36,7 +36,7 @@ const HeroSection = ({ post }) => {
                             <Calendar className="w-4 h-4 text-green-400" />
                             <span>{post.date}</span>
                         </div>
-                        <Link to={`/article/${post.id}`} className="ml-auto bg-green-600 hover:bg-green-500 text-white px-6 py-2 rounded-full flex items-center gap-2 transition-all shadow-lg hover:shadow-green-500/30">
+                        <Link to={`/news/${post.id}`} className="ml-auto bg-green-600 hover:bg-green-500 text-white px-6 py-2 rounded-full flex items-center gap-2 transition-all shadow-lg hover:shadow-green-500/30">
                             Read Story <ArrowRight className="w-4 h-4" />
                         </Link>
                     </div>

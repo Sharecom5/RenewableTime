@@ -1,19 +1,14 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import PropTypes from 'prop-types';
-import logo from '../../assets/logo-mark.jpg';
 
-const Logo = ({ className = '' }) => {
+const Logo = ({ className = '', isH1 = false }) => {
+    const Component = isH1 ? 'h1' : 'span';
     return (
         <Link to="/" className={`flex items-center gap-2 group ${className}`}>
-            <img
-                src={logo}
-                alt="Renewable Time Logo"
-                className="h-10 w-auto object-contain rounded-lg group-hover:scale-105 transition-transform"
-            />
-            <span className="text-xl font-bold tracking-tight text-gray-900 dark:text-white">
-                The Bharat<span className="text-red-600">Mirror</span>
-            </span>
+            <Component className="text-2xl font-bold tracking-tight">
+                The Bharat<span className="text-brand-red">Mirror</span>
+            </Component>
         </Link>
     );
 };

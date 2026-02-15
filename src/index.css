@@ -1,16 +1,25 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  --font-inter: 'Inter', sans-serif;
+  --font-inter: 'Lato', sans-serif;
+  /* Fallback/Variable mapping */
+}
+
+html {
+  scrollbar-gutter: stable;
 }
 
 body {
-  font-family: var(--font-inter);
-  @apply bg-gray-50 text-gray-900 dark:bg-gray-900 dark:text-white transition-colors duration-200;
+  font-family: 'Lato', sans-serif;
+  @apply bg-gray-50 text-brand-black dark:bg-gray-900 dark:text-gray-100 transition-colors duration-200 overflow-x-hidden;
+}
+
+#root {
+  @apply flex flex-col min-h-screen;
 }
 
 @layer utilities {
@@ -39,4 +48,18 @@ body {
 
 .animate-float {
   animation: float 6s ease-in-out infinite;
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 25s linear infinite;
 }

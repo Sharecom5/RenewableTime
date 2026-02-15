@@ -1,0 +1,311 @@
+{
+  "posts": [
+    {
+      "_id": "1",
+      "slug": "welcome-to-bharat-mirror",
+      "title": "Welcome to The Bharat Mirror: India's Digital Revolution",
+      "excerpt": "India marks a significant milestone as The Bharat Mirror goes live, promising unbiased, deep-dive journalism for the digital age.",
+      "content": "In an era of rapid information flow, The Bharat Mirror emerges as a beacon of transparency...",
+      "category": "India",
+      "author": "Editorial Board",
+      "image": {
+        "url": "https://images.unsplash.com/photo-1529107386315-e1a2ed48a620",
+        "alt": "Digital News"
+      },
+      "featured": false,
+      "publishedAt": "2026-02-12T17:24:32.717Z"
+    },
+    {
+      "_id": "2",
+      "slug": "global-markets-rally",
+      "title": "Global Markets Rally as Inflation Data Beats Expectations",
+      "excerpt": "Investors breathe a sigh of relief as major indices hit record highs following the latest economic report.",
+      "category": "Business",
+      "author": "Sarah Jenkins",
+      "image": {
+        "url": "https://images.unsplash.com/photo-1611974714658-058f40da23f4",
+        "alt": "Stock Market"
+      },
+      "publishedAt": "2026-02-12T18:00:00.000Z"
+    },
+    {
+      "_id": "3",
+      "slug": "ai-breakthrough-healthcare",
+      "title": "New AI Model Predicts Disease Outbreaks Weeks in Advance",
+      "excerpt": "Researchers unveil a revolutionary neural network capable of monitoring global health trends with unprecedented accuracy.",
+      "category": "Technology",
+      "author": "Dr. Alex Chen",
+      "image": {
+        "url": "https://images.unsplash.com/photo-1677442136019-21780ecad995",
+        "alt": "AI in Healthcare"
+      },
+      "publishedAt": "2026-02-12T19:30:00.000Z"
+    },
+    {
+      "_id": "4",
+      "slug": "election-season-prep",
+      "title": "Major Political Parties Gear Up for Critical State Level Elections",
+      "excerpt": "Strategic alliances and policy manifestos take center stage as the nation prepares for a defining democratic moment.",
+      "category": "Politics",
+      "author": "Rajiv Pratap",
+      "image": {
+        "url": "https://images.unsplash.com/photo-1541872703-74c5e44368f9",
+        "alt": "Political Rally"
+      },
+      "publishedAt": "2026-02-12T20:15:00.000Z"
+    },
+    {
+      "_id": "5",
+      "slug": "champions-league-upset",
+      "title": "Underdogs Secure Historic Victory in Champions League Finals",
+      "excerpt": "A last-minute goal sends the stadium into a frenzy as the newcomers topple the defending champions.",
+      "category": "Sports",
+      "author": "Marco Rossi",
+      "image": {
+        "url": "https://images.unsplash.com/photo-1508098682722-e99c43a406b2",
+        "alt": "Football Stadium"
+      },
+      "publishedAt": "2026-02-12T21:00:00.000Z"
+    },
+    {
+      "_id": "6",
+      "slug": "renewable-energy-india",
+      "title": "India Set to Surpass Solar Energy Targets Two Years Early",
+      "excerpt": "Government initiatives and private sector investment drive a massive surge in green energy capacity.",
+      "category": "India",
+      "author": "Priya Sharma",
+      "image": {
+        "url": "https://images.unsplash.com/photo-1509391366360-fe5bb584850a",
+        "alt": "Solar Panels"
+      },
+      "publishedAt": "2026-02-12T21:45:00.000Z"
+    },
+    {
+      "_id": "7",
+      "slug": "tech-giant-merger",
+      "title": "Silicon Valley Giants Announce Multi-Billion Dollar Merger",
+      "excerpt": "The acquisition is set to reshape the cloud computing landscape and spark new antitrust debates.",
+      "category": "Technology",
+      "author": "Emily Watson",
+      "image": {
+        "url": "https://images.unsplash.com/photo-1519389950473-47ba0277781c",
+        "alt": "Tech Meeting"
+      },
+      "publishedAt": "2026-02-12T22:10:00.000Z"
+    },
+    {
+      "_id": "8",
+      "slug": "economic-policy-shift",
+      "title": "Central Bank Signals Potential Interest Rate Pivot",
+      "excerpt": "Monetary policy committee members discuss cooling inflation and the possibility of easing measures.",
+      "category": "Business",
+      "author": "James Miller",
+      "image": {
+        "url": "https://images.unsplash.com/photo-1460925895917-afdab827c52f",
+        "alt": "Finance Charts"
+      },
+      "publishedAt": "2026-02-12T22:45:00.000Z"
+    },
+    {
+      "_id": "9",
+      "slug": "cricket-world-cup-hype",
+      "title": "Cricket Fever Grips the Nation Ahead of Opening Match",
+      "excerpt": "Fans queue overnight as tickets for the highly anticipated tournament opener sell out within minutes.",
+      "category": "Sports",
+      "author": "Vikram Singh",
+      "image": {
+        "url": "https://images.unsplash.com/photo-1531415074968-036ba1b575da",
+        "alt": "Cricket Match"
+      },
+      "publishedAt": "2026-02-12T23:00:00.000Z"
+    },
+    {
+      "_id": "10",
+      "slug": "new-policy-education",
+      "title": "Nationwide Education Reform Policy Receives Cabinet Approval",
+      "excerpt": "The new framework focuses on vocational training and digital literacy for rural schools.",
+      "category": "Politics",
+      "author": "Anjali Gupta",
+      "image": {
+        "url": "https://images.unsplash.com/photo-1503676260728-1c00da094a0b",
+        "alt": "Education"
+      },
+      "publishedAt": "2026-02-12T23:20:00.000Z"
+    },
+    {
+      "_id": "11",
+      "slug": "space-mission-success",
+      "title": "ISRO Successfully Launches Next Generation Weather Satellites",
+      "excerpt": "The mission aims to provide high-resolution data for climate monitoring and storm prediction.",
+      "category": "India",
+      "author": "Dr. Ramesh Kumar",
+      "image": {
+        "url": "https://images.unsplash.com/photo-1446776811953-b23d57bd21aa",
+        "alt": "Rocket Launch"
+      },
+      "publishedAt": "2026-02-12T23:45:00.000Z"
+    },
+    {
+      "_id": "12",
+      "slug": "startup-funding-boom",
+      "title": "Venture Capital Inflow Hits Record High This Quarter",
+      "excerpt": "Local startups across fintech and edtech sectors secure significant Series C rounds.",
+      "category": "Business",
+      "author": "Nitin Verma",
+      "image": {
+        "url": "https://images.unsplash.com/photo-1559136555-9303baea8ebd",
+        "alt": "Startup Office"
+      },
+      "publishedAt": "2026-02-13T00:15:00.000Z"
+    },
+    {
+      "_id": "13",
+      "slug": "quantum-computing-leap",
+      "title": "New Prototype Chip Makes Quantum Computing More Stable",
+      "excerpt": "A joint research effort achieves a massive reduction in error rates for superconducting qubits.",
+      "category": "Technology",
+      "author": "Sarah Lee",
+      "image": {
+        "url": "https://images.unsplash.com/photo-1635070041078-e363dbe005cb",
+        "alt": "Quantum Chip"
+      },
+      "publishedAt": "2026-02-13T01:00:00.000Z"
+    },
+    {
+      "_id": "14",
+      "slug": "olympic-village-update",
+      "title": "Hosts Unveil State-of-the-Art Facilities for Upcoming Olympics",
+      "excerpt": "The village prioritizes sustainability and athlete wellness with futuristic architectural designs.",
+      "category": "Sports",
+      "author": "David Miller",
+      "image": {
+        "url": "https://images.unsplash.com/photo-1526676037777-05a232554f77",
+        "alt": "Athletics Track"
+      },
+      "publishedAt": "2026-02-13T01:30:00.000Z"
+    },
+    {
+      "title": "Bangladesh Polls 2026: BNP Plans Regional Outreach as It Prepares to Form Government",
+      "slug": "bangladesh-polls-2026-bnp-plans-regional-outreach-as-it-prep",
+      "excerpt": "Bangladesh Nationalist Party (BNP), led by Tarique Rahman, is preparing to form the next government after securing a decisive victory in the 2026 national elections. The party plans to invite Indian Prime Minister Narendra Modi and other Saarc leaders to the swearing-in ceremony. BNP has expressed interest in strengthening ties with India and reviving regional cooperation initiatives like Saarc.",
+      "content": "Dhaka: The Bangladesh Nationalist Party (BNP), headed by Tarique Rahman, is set to take charge of the country’s government following a decisive mandate in the recently concluded national elections. As preparations begin for the swearing-in ceremony, party leaders have indicated that Indian Prime Minister Narendra Modi will be invited to attend the event, along with other leaders from South Asian nations.\r\n\r\nAccording to officials, newly elected Members of Parliament are expected to take oath shortly, paving the way for the formal constitution of the new government. The interim administration is overseeing arrangements for the ceremony, while the final date and guest list are yet to be officially announced.\r\n\r\nSenior BNP leaders suggested that invitations may also be extended to leaders from Saarc member countries, including Pakistan’s Prime Minister. If confirmed, the gathering could mark a rare moment of regional diplomatic engagement, reminiscent of high-profile South Asian leadership assemblies seen in the past decade.\r\n\r\nResponding to congratulatory messages from Prime Minister Narendra Modi, the BNP expressed appreciation for his acknowledgement of Tarique Rahman’s leadership and the party’s electoral success. In a public statement, the party emphasized its intention to engage constructively with India, highlighting the importance of mutual respect, regional peace, and shared prosperity.\r\n\r\nTarique Rahman reiterated that Bangladesh’s foreign policy under the new administration will be guided primarily by national interests. He stressed that the welfare of the Bangladeshi people would remain central to all diplomatic decisions.\r\n\r\nThe BNP chief also voiced interest in revitalizing the South Asian Association for Regional Cooperation (Saarc), noting that Bangladesh played a founding role in the organization. Observers believe that a renewed push for regional cooperation could reshape diplomatic dynamics in South Asia.\r\n\r\nHowever, the incoming government faces immediate domestic challenges. BNP leaders have acknowledged concerns about economic fragility, institutional weaknesses, and law and order issues inherited from the previous administration. Addressing these internal challenges while balancing regional diplomacy will be among the new government’s early priorities.\r\n\r\nAs Bangladesh enters a new political phase, regional and global stakeholders will be closely watching how the BNP government navigates both domestic reforms and international relations.",
+      "category": "World",
+      "author": "Admin",
+      "image": {
+        "url": "http://localhost:5000/uploads/1771130377431-128365730.jpg",
+        "alt": "",
+        "title": "",
+        "caption": "",
+        "seoDescription": ""
+      },
+      "seo": {
+        "title": "",
+        "description": "",
+        "keywords": ""
+      },
+      "_id": "1771130377469",
+      "publishedAt": "2026-02-15T04:39:37.469Z",
+      "imageMetadata": "{\"url\":\"http://localhost:5000/uploads/1771130377431-128365730.jpg\",\"alt\":\"\",\"title\":\"\",\"caption\":\"\",\"seoDescription\":\"\"}",
+      "featured": true
+    }
+  ],
+  "settings": {
+    "siteName": "The Bharat Mirror",
+    "siteTitle": "The Bharat Mirror - High-Impact Digital Journalism",
+    "metaDescription": "India's premier digital news platform providing breaking news, in-depth analysis, and real-time updates.",
+    "analyticsCode": "",
+    "searchConsoleCode": "",
+    "adsEnabled": true
+  },
+  "ads": [],
+  "categories": [
+    {
+      "id": "1",
+      "name": "India",
+      "slug": "india"
+    },
+    {
+      "id": "2",
+      "name": "World",
+      "slug": "world"
+    },
+    {
+      "id": "3",
+      "name": "Opinion",
+      "slug": "opinion"
+    },
+    {
+      "id": "4",
+      "name": "Business",
+      "slug": "business"
+    },
+    {
+      "id": "5",
+      "name": "Sport",
+      "slug": "sport"
+    },
+    {
+      "id": "6",
+      "name": "Entertainment",
+      "slug": "entertainment"
+    },
+    {
+      "id": "7",
+      "name": "Sci-Tech",
+      "slug": "sci-tech"
+    },
+    {
+      "id": "8",
+      "name": "Life & Style",
+      "slug": "life-and-style"
+    }
+  ],
+  "subscribers": [],
+  "contacts": [
+    {
+      "id": "1771133065464",
+      "name": "ABHISHEK",
+      "email": "SHARECOM5@GMAIL.COM",
+      "subject": "ASDF",
+      "message": "SDFSDFDF",
+      "date": "2026-02-15T05:24:25.465Z",
+      "status": "new"
+    },
+    {
+      "id": "1771135533289",
+      "name": "abhishek",
+      "email": "abhishek2019cs034abesit@gmail.com",
+      "subject": "hello ",
+      "message": "hii\n",
+      "date": "2026-02-15T06:05:33.289Z",
+      "status": "new"
+    },
+    {
+      "id": "1771135691814",
+      "name": "asdfgvbASDFazghdxndsfzgxhc",
+      "email": "abhishek2019cs034abesit@gmail.com",
+      "subject": "dsFzgxasDfgx",
+      "message": "sDFzgxb",
+      "date": "2026-02-15T06:08:11.815Z",
+      "status": "new"
+    },
+    {
+      "id": "1771158439308",
+      "name": "abhishek sharma",
+      "email": "sharecom5@gmail.com",
+      "subject": "sdfgddsafghfh",
+      "message": "fsgd",
+      "date": "2026-02-15T12:27:19.309Z",
+      "status": "new"
+    },
+    {
+      "id": "1771159178296",
+      "name": "dsfghjgh",
+      "email": "abhishek2019cs034abesit@gmail.com",
+      "subject": "dhvjbkhjgffhj",
+      "message": "dchgjk.hgcfghj",
+      "date": "2026-02-15T12:39:38.297Z",
+      "status": "new"
+    }
+  ]
+}

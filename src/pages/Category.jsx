@@ -1,54 +1,73 @@
 import React from 'react';
-import { useParams } from 'react-router-dom';
-import { POSTS } from '../data/mockData';
+import { useParams, Link } from 'react-router-dom';
+import usePosts from '../hooks/usePosts';
 import NewsCard from '../components/news/NewsCard';
-import AdBanner from '../components/common/AdBanner';
+import AdBanner from '../components/ads/AdBanner';
+import { Helmet } from 'react-helmet-async';
+import { Loader2 } from 'lucide-react';
+import { getKeywords } from '../config/seo';
 
 const Category = () => {
-    const { id } = useParams();
+    const { id: categoryId } = useParams();
+    const { posts, loading, error } = usePosts(categoryId);
 
-    // Format category name from ID (e.g. "solar-energy" -> "Solar Energy")
-    const categoryName = id
-        ? id.split('-').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ')
-        : 'All News';
-
-    // Filter posts (loose matching for mock data)
-    const categoryPosts = id
-        ? POSTS.filter(post => post.category.toLowerCase().includes(id.split('-')[0]))
-        : POSTS;
+    const categoryName = categoryId
+        ? categoryId.split('-').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ')
+        : 'News';
 
     return (
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 min-h-screen">
+            <Helmet>
+                <title>{categoryName} - Latest News & Updates | The Bharat Mirror</title>
+                <meta name="description" content={`Stay updated with the latest ${categoryName} news, breaking stories, and in-depth analysis from India and around the world on The Bharat Mirror.`} />
+                <meta name="keywords" content={getKeywords([categoryName, `${categoryName} news`, 'Bharat Mirror', 'India news'])} />
+                <link rel="canonical" href={window.location.href} />
+            </Helmet>
+
             <header className="mb-12 text-center">
-                <span className="text-yellow-500 font-bold tracking-wider uppercase text-sm mb-2 block">Category</span>
-                <h1 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-4">{categoryName}</h1>
-                <p className="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
+                <span className="text-brand-red font-bold tracking-wider uppercase text-sm mb-2 block">Category</span>
+                <h1 className="text-3xl md:text-4xl font-black text-gray-900 dark:text-white mb-4 tracking-tight">{categoryName}</h1>
+                <p className="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto font-medium">
                     Latest updates and breaking news in the world of {categoryName}.
                 </p>
+
+                {/* Category Top Ad */}
+                <AdBanner size="leaderboard" position="category-top" />
             </header>
 
-            <AdBanner size="leaderboard" className="mb-12 hidden md:flex" />
+            {loading ? (
+                <div className="flex items-center justify-center py-20">
+                    <Loader2 className="w-12 h-12 text-brand-red animate-spin" />
+                </div>
+            ) : error ? (
+                <div className="text-center py-20 text-brand-red">Error: {error}</div>
+            ) : posts.length > 0 ? (
+                <div className="space-y-12">
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        {posts.slice(0, 6).map(post => (
+                            <NewsCard key={post._id || post.id} post={post} />
+                        ))}
+                    </div>
 
-            {categoryPosts.length > 0 ? (
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                    {categoryPosts.map(post => (
-                        <NewsCard key={post.id} post={post} />
-                    ))}
+                    {/* Middle Leaderboard */}
+                    {posts.length > 6 && (
+                        <AdBanner size="leaderboard" position="leaderboard" />
+                    )}
+
+                    {posts.length > 6 && (
+                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                            {posts.slice(6).map(post => (
+                                <NewsCard key={post._id || post.id} post={post} />
+                            ))}
+                        </div>
+                    )}
                 </div>
             ) : (
-                <div className="text-center py-20 bg-gray-50 dark:bg-gray-800 rounded-xl">
-                    <p className="text-xl text-gray-500">No articles found in this category.</p>
+                <div className="text-center py-20 bg-gray-50 dark:bg-gray-800/50 rounded-2xl border border-dashed border-gray-200 dark:border-gray-700">
+                    <p className="text-xl text-gray-500 font-bold">No articles found in {categoryName}.</p>
+                    <Link to="/" className="mt-4 inline-block text-brand-red font-bold hover:underline">Back to Home</Link>
                 </div>
             )}
-
-            {/* Pagination Mock */}
-            <div className="mt-16 flex justify-center gap-2">
-                <button className="px-4 py-2 border border-gray-300 dark:border-gray-700 rounded-lg text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800">1</button>
-                <button className="px-4 py-2 bg-yellow-500 text-white rounded-lg">2</button>
-                <button className="px-4 py-2 border border-gray-300 dark:border-gray-700 rounded-lg text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800">3</button>
-                <span className="px-4 py-2 text-gray-400">...</span>
-                <button className="px-4 py-2 border border-gray-300 dark:border-gray-700 rounded-lg text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800">Next</button>
-            </div>
         </div>
     );
 };
