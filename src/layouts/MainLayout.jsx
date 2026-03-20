@@ -34,13 +34,13 @@ const MainLayout = () => {
                         <meta name="google-site-verification" content={settings.searchConsoleCode} />
                     )}
 
-                    {/* Analytics / Tracker Codes - Safe extraction */}
+                    {/* Analytics / Tracker Codes - Safe injection */}
                     {settings.analyticsCode && (
-                        <script>
-                            {settings.analyticsCode.includes('<script>')
+                        <script dangerouslySetInnerHTML={{
+                            __html: settings.analyticsCode.includes('<script>')
                                 ? settings.analyticsCode.replace(/<script>(.*?)<\/script>/gs, '$1')
-                                : settings.analyticsCode}
-                        </script>
+                                : settings.analyticsCode
+                        }} />
                     )}
                 </Helmet>
             )}

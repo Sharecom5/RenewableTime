@@ -1,4 +1,4 @@
-/* eslint-disable react-refresh/only-export-components */
+'use client';
 import React, { createContext, useContext, useEffect, useState } from 'react';
 
 const ThemeContext = createContext();
@@ -6,10 +6,12 @@ const ThemeContext = createContext();
 export const ThemeProvider = ({ children }) => {
     const [theme, setTheme] = useState(() => {
         // Check local storage or system preference
-        if (localStorage.getItem('theme')) {
-            return localStorage.getItem('theme');
-        }
-        return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        try {
+            if (localStorage.getItem('theme')) {
+                return localStorage.getItem('theme');
+            }
+        } catch (e) { }
+        return (typeof window !== 'undefined' && window.matchMedia?.('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
     });
 
     useEffect(() => {

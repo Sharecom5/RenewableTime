@@ -1,0 +1,3 @@
+module.exports=[35573,(a,b,c)=>{let{createClientModuleProxy:d}=a.r(30595);a.n(d("[project]/.gemini/antigravity/scratch/energy-mirror/node_modules/next/dist/client/components/builtin/global-error.js <module evaluation>"))},44193,(a,b,c)=>{let{createClientModuleProxy:d}=a.r(30595);a.n(d("[project]/.gemini/antigravity/scratch/energy-mirror/node_modules/next/dist/client/components/builtin/global-error.js"))},23067,a=>{"use strict";a.i(35573);var b=a.i(44193);a.n(b)}];
+
+//# sourceMappingURL=1362d_next_dist_client_components_builtin_global-error_45773483.js.map

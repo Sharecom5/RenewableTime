@@ -1,27 +1,35 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
+import Link from 'next/link';
+import { ChevronRight } from 'lucide-react';
 import NewsCard from './NewsCard';
 import PropTypes from 'prop-types';
 
 const CategoryBlock = ({ category, posts }) => {
     return (
-        <section className="mb-20">
-            <div className="flex justify-between items-end mb-8 border-b-2 border-black dark:border-white pb-3">
-                <h2 className="text-2xl font-bold text-gray-900 dark:text-white tracking-tight">
-                    {category}
-                </h2>
+        <section className="mb-24 animate-fade-in">
+            <div className="flex items-center justify-between mb-10 pb-4 border-b border-gray-100 dark:border-white/5">
+                <div className="flex items-center gap-4">
+                    <div className="w-1.5 h-8 bg-brand-red rounded-full"></div>
+                    <h2 className="font-serif font-black text-3xl md:text-4xl text-gray-900 dark:text-white tracking-tight">
+                        {category}
+                    </h2>
+                </div>
                 <Link
-                    to={`/${category.toLowerCase().replace(/ /g, '-')}`}
-                    className="group flex items-center gap-1 text-[10px] font-bold text-red-600 hover:text-black dark:hover:text-white transition-colors uppercase tracking-wide"
+                    href={`/${category.toLowerCase().replace(/ /g, '-')}`}
+                    className="group flex items-center gap-2 text-[10px] font-black text-gray-400 hover:text-brand-red transition-all duration-300 uppercase tracking-[0.2em]"
                 >
-                    Explore {category} <ArrowRight className="w-3 h-3 transition-transform group-hover:translate-x-1" />
+                    View All <ChevronRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
                 </Link>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-10">
-                {posts.map(post => (
-                    <NewsCard key={post._id || post.id} post={post} compact={true} />
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                {(posts || []).map(post => (
+                    <NewsCard
+                        key={post._id || post.id}
+                        post={post}
+                        variant="default"
+                        className="h-full"
+                    />
                 ))}
             </div>
         </section>

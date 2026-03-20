@@ -1,9 +1,23 @@
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /
+  
+  # Ensure correct MIME types
+  <IfModule mod_mime.c>
+    AddType application/javascript .js
+    AddType text/css .css
+    AddType text/xml .xml
+    AddType text/plain .txt
+  </IfModule>
+
+  # 1. Allow robots.txt and sitemap.xml to be served directly
+  RewriteRule ^(robots\.txt|sitemap\.xml)$ - [L]
+
+  # 2. If the physical file exists, serve it
+  RewriteCond %{REQUEST_FILENAME} -f
+  RewriteRule ^ - [L]
+
+  # 3. SPA Routing: Fallback to index.html
   RewriteRule ^index\.html$ - [L]
-  RewriteCond %{REQUEST_FILENAME} !-f
-  RewriteCond %{REQUEST_FILENAME} !-d
-  RewriteCond %{REQUEST_FILENAME} !-l
   RewriteRule . /index.html [L]
 </IfModule>

@@ -5,53 +5,72 @@ import path from 'path';
 const WP_API = 'https://admin.thebharatmirror.com/wp-json/wp/v2';
 const FRONTEND_URL = 'https://thebharatmirror.com';
 
-async function generateSitemap() {
-    console.log('🚀 Generating Sitemap...');
-    const staticRoutes = [
-        '',
-        '/india',
-        '/world',
-        '/business',
-        '/tech',
-        '/sports',
-        '/entertainment',
-        '/blog',
-        '/search',
-        '/contact',
-        '/about',
-        '/privacy',
-        '/terms'
-    ];
-
-    let sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n';
-    sitemap += '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n';
-
-    // 1. Add Static Routes
-    staticRoutes.forEach(route => {
-        sitemap += `  <url>\n    <loc>${FRONTEND_URL}${route}</loc>\n    <changefreq>daily</changefreq>\n    <priority>${route === '' ? '1.0' : '0.8'}</priority>\n  </url>\n`;
-    });
+async function generateSitemaps() {
+    console.log('🚀 Starting Sitemap Generation...');
 
     try {
-        // 2. Add Dynamic Post Routes
-        console.log('📦 Fetching posts from WordPress...');
-        const response = await axios.get(`${WP_API}/posts?per_page=100`);
+        // Fetch all posts for both sitemaps
+        const response = await axios.get(`${WP_API}/posts?per_page=100&_fields=id,slug,title,modified,date`);
         const posts = response.data;
 
-        posts.forEach(post => {
-            const date = new Date(post.modified).toISOString().split('T')[0];
-            sitemap += `  <url>\n    <loc>${FRONTEND_URL}/article/${post.slug}</loc>\n    <lastmod>${date}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.7</priority>\n  </url>\n`;
+        // --- 1. Generate Standard Sitemap (sitemap.xml) ---
+        const staticRoutes = [
+            '', '/india', '/world', '/opinion', '/business', '/sport',
+            '/entertainment', '/sci-tech', '/life-and-style', '/markets',
+            '/contact', '/about', '/privacy', '/terms', '/disclaimer', '/advertise'
+        ];
+
+        let sxml = '<?xml version="1.0" encoding="UTF-8"?>\n';
+        sxml += '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n';
+
+        staticRoutes.forEach(route => {
+            const priority = route === '' ? '1.0' : '0.8';
+            sxml += `  <url>\n    <loc>${FRONTEND_URL}${route}</loc>\n    <changefreq>daily</changefreq>\n    <priority>${priority}</priority>\n  </url>\n`;
         });
 
-        console.log(`✅ Added ${posts.length} posts to sitemap.`);
+        posts.forEach(post => {
+            const date = post.modified ? new Date(post.modified).toISOString().split('T')[0] : new Date().toISOString().split('T')[0];
+            sxml += `  <url>\n    <loc>${FRONTEND_URL}/${post.slug}</loc>\n    <lastmod>${date}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.7</priority>\n  </url>\n`;
+        });
+
+        sxml += '</urlset>';
+        const mainSitemap = sxml.trim();
+
+        // --- 2. Generate Google News Sitemap (news-sitemap.xml) ---
+        const fortyEightHoursAgo = new Date(Date.now() - 48 * 60 * 60 * 1000);
+        const recentPosts = posts.filter(post => new Date(post.date) >= fortyEightHoursAgo);
+
+        let nxml = '<?xml version="1.0" encoding="UTF-8"?>\n';
+        nxml += '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n';
+        nxml += '        xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">\n';
+
+        recentPosts.forEach(post => {
+            const title = post.title.rendered.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+            nxml += `  <url>\n    <loc>${FRONTEND_URL}/${post.slug}</loc>\n    <news:news>\n      <news:publication>\n        <news:name>The Bharat Mirror</news:name>\n        <news:language>en</news:language>\n      </news:publication>\n      <news:publication_date>${new Date(post.date).toISOString()}</news:publication_date>\n      <news:title>${title}</news:title>\n    </news:news>\n  </url>\n`;
+        });
+
+        nxml += '</urlset>';
+        const newsSitemap = nxml.trim();
+
+        // --- 3. Save Files ---
+        const save = (filename, content) => {
+            // Save to public (source)
+            fs.writeFileSync(path.resolve('public', filename), content, 'utf8');
+
+            // Save to out (build output)
+            if (fs.existsSync(path.resolve('out'))) {
+                fs.writeFileSync(path.resolve('out', filename), content, 'utf8');
+            }
+        };
+
+        save('sitemap.xml', mainSitemap);
+        save('news-sitemap.xml', newsSitemap);
+
+        console.log(`✅ Success! Generated sitemap.xml (${posts.length} urls) and news-sitemap.xml (${recentPosts.length} news items).`);
+
     } catch (error) {
-        console.error('❌ Error fetching posts for sitemap:', error.message);
+        console.error('❌ Sitemap generation failed:', error.message);
     }
-
-    sitemap += '</urlset>';
-
-    const publicPath = path.resolve('public', 'sitemap.xml');
-    fs.writeFileSync(publicPath, sitemap);
-    console.log(`✨ Sitemap generated successfully at ${publicPath}`);
 }
 
-generateSitemap();
+generateSitemaps();

@@ -1,5 +1,6 @@
-import { Mail, CheckCircle2 } from 'lucide-react';
-import { subscriberService } from '../../services/api';
+'use client';
+import React from 'react';
+import { Mail, CheckCircle2, AlertCircle, Loader2 } from 'lucide-react';
 
 const NewsletterWidget = () => {
     const [email, setEmail] = React.useState('');
@@ -11,24 +12,57 @@ const NewsletterWidget = () => {
 
         setStatus('loading');
         try {
-            await subscriberService.add(email);
-            setStatus('success');
-            setEmail('');
+            const apiBase = process.env.NEXT_PUBLIC_API_BASE_URL || 'https://admin.thebharatmirror.com/wp-json';
+            const response = await fetch(`${apiBase}/bm/v1/subscribe`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ email }),
+            });
+
+            if (response.ok) {
+                setStatus('success');
+                setEmail('');
+                // Auto-hide success message after 5 seconds
+                setTimeout(() => setStatus('idle'), 5000);
+            } else {
+                setStatus('error');
+                setTimeout(() => setStatus('idle'), 4000);
+            }
         } catch (err) {
             setStatus('error');
             console.error('Subscription error:', err);
-            // Optionally set error message state
+            setTimeout(() => setStatus('idle'), 4000);
         }
     };
 
     if (status === 'success') {
         return (
-            <div className="bg-green-50 dark:bg-green-900/20 rounded-2xl p-6 border border-green-100 dark:border-green-800 text-center animate-in fade-in duration-500">
-                <div className="w-12 h-12 bg-green-100 dark:bg-green-800 rounded-full flex items-center justify-center mx-auto mb-4">
-                    <CheckCircle2 className="w-6 h-6 text-green-600 dark:text-green-400" />
+            <div className="bg-gradient-to-br from-green-50 to-emerald-50 dark:from-green-900/20 dark:to-emerald-900/20 rounded-2xl p-6 border-2 border-green-200 dark:border-green-800 text-center shadow-lg">
+                <div className="flex justify-center mb-4">
+                    <CheckCircle2 className="w-12 h-12 text-green-500" strokeWidth={3} />
                 </div>
-                <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-1">You're Subscribed!</h3>
-                <p className="text-sm text-gray-600 dark:text-gray-400">Thank you for joining The Bharat Mirror community.</p>
+                <h3 className="text-xl font-black text-gray-900 dark:text-white mb-2">✅ Subscribed Successfully!</h3>
+                <p className="text-sm text-gray-600 dark:text-gray-400 font-medium">Welcome to The Bharat Mirror community. Check your inbox!</p>
+            </div>
+        );
+    }
+
+    if (status === 'error') {
+        return (
+            <div className="bg-gradient-to-br from-red-50 to-orange-50 dark:from-red-900/20 dark:to-orange-900/20 rounded-2xl p-6 border-2 border-red-200 dark:border-red-800 text-center">
+                <div className="w-16 h-16 bg-red-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <AlertCircle className="w-8 h-8 text-white" strokeWidth={3} />
+                </div>
+                <h3 className="text-xl font-black text-gray-900 dark:text-white mb-2">Oops! Something went wrong</h3>
+                <p className="text-sm text-gray-600 dark:text-gray-400 font-medium mb-4">Please try again in a moment.</p>
+                <button
+                    onClick={() => setStatus('idle')}
+                    className="text-red-600 dark:text-red-400 font-bold underline text-sm"
+                >
+                    Try Again
+                </button>
             </div>
         );
     }
@@ -53,9 +87,19 @@ const NewsletterWidget = () => {
                 <button
                     type="submit"
                     disabled={status === 'loading'}
-                    className="w-full bg-gradient-to-r from-red-600 to-red-500 hover:from-red-500 hover:to-red-400 text-white font-bold py-3 rounded-lg transition-all shadow-md hover:shadow-red-500/20 disabled:opacity-50"
+                    className={`w-full font-bold py-3 rounded-lg transition-all shadow-md flex items-center justify-center gap-2 ${status === 'loading'
+                        ? 'bg-gray-400 cursor-not-allowed text-white'
+                        : 'bg-gradient-to-r from-red-600 to-red-500 hover:from-red-500 hover:to-red-400 text-white hover:shadow-red-500/20'
+                        }`}
                 >
-                    {status === 'loading' ? 'Processing...' : 'Subscribe'}
+                    {status === 'loading' ? (
+                        <>
+                            <Loader2 className="w-5 h-5 animate-spin" />
+                            Subscribing...
+                        </>
+                    ) : (
+                        'Subscribe'
+                    )}
                 </button>
             </form>
         </div>

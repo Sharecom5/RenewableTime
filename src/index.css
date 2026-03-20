@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap');
+/* Fonts moved to index.html for better performance */
 
 @tailwind base;
 @tailwind components;
@@ -30,24 +30,15 @@ body {
   .text-gradient {
     @apply bg-clip-text text-transparent bg-gradient-to-r from-green-500 to-blue-500;
   }
-}
 
-@keyframes float {
-  0% {
-    transform: translateY(0px);
+  /* Custom utilities if needed */
+  .text-brand-red {
+    color: #c53030;
   }
 
-  50% {
-    transform: translateY(-10px);
+  .animate-marquee {
+    animation: marquee 25s linear infinite;
   }
-
-  100% {
-    transform: translateY(0px);
-  }
-}
-
-.animate-float {
-  animation: float 6s ease-in-out infinite;
 }
 
 @keyframes marquee {
@@ -60,6 +51,24 @@ body {
   }
 }
 
-.animate-marquee {
-  animation: marquee 25s linear infinite;
+/* Article Typography Fixes */
+.article-body-container p {
+  @apply mb-6;
+}
+
+.article-body-container h2 {
+  @apply text-2xl font-bold mt-10 mb-4 text-gray-900 dark:text-white;
+}
+
+.article-body-container h3 {
+  @apply text-xl font-bold mt-8 mb-3 text-gray-900 dark:text-white;
+}
+
+.article-body-container ul,
+.article-body-container ol {
+  @apply mb-6 ml-6 list-disc;
+}
+
+.article-body-container li {
+  @apply mb-2;
 }

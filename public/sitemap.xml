@@ -16,17 +16,17 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://thebharatmirror.com/opinion</loc>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://thebharatmirror.com/business</loc>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://thebharatmirror.com/tech</loc>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://thebharatmirror.com/sports</loc>
+    <loc>https://thebharatmirror.com/sport</loc>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
@@ -36,12 +36,17 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://thebharatmirror.com/blog</loc>
+    <loc>https://thebharatmirror.com/sci-tech</loc>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://thebharatmirror.com/search</loc>
+    <loc>https://thebharatmirror.com/life-and-style</loc>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://thebharatmirror.com/markets</loc>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
@@ -66,14 +71,108 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://thebharatmirror.com/article/maxeon-signs-patent-licensing-agreement-with-aiko-reinforces-global-solar-ip-leadership</loc>
-    <lastmod>2026-02-13</lastmod>
+    <loc>https://thebharatmirror.com/disclaimer</loc>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://thebharatmirror.com/advertise</loc>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://thebharatmirror.com/samsung-galaxy-s26-ultra-pricing-strategy-shifts-ahead-of-launch</loc>
+    <lastmod>2026-02-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://thebharatmirror.com/article/hello-world</loc>
-    <lastmod>2026-02-12</lastmod>
+    <loc>https://thebharatmirror.com/bangladeshs-nation-first-shift-a-test-for-regional-diplomacy</loc>
+    <lastmod>2026-02-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://thebharatmirror.com/indias-ai-moment-are-we-building-technology-sovereignty-or-digital-dependency</loc>
+    <lastmod>2026-02-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://thebharatmirror.com/pm-modi-calls-ai-impact-summit-a-matter-of-pride-highlights-youth-potential</loc>
+    <lastmod>2026-02-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://thebharatmirror.com/india-plans-ai-data-city-on-massive-scale-to-power-digital-growth</loc>
+    <lastmod>2026-02-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://thebharatmirror.com/samajwadi-party-leader-killed-as-high-mast-pole-falls-on-moving-car-in-up</loc>
+    <lastmod>2026-02-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://thebharatmirror.com/bangladesh-first-cry-tarique-rahman-signals-balanced-foreign-policy-approach</loc>
+    <lastmod>2026-02-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://thebharatmirror.com/2026-maruti-suzuki-brezza-facelift-spotted-with-6-speed-manual-gearbox</loc>
+    <lastmod>2026-02-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://thebharatmirror.com/maya-hawke-ties-the-knot-with-christian-lee-hutson-check-their-net-worth</loc>
+    <lastmod>2026-02-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://thebharatmirror.com/jee-main-2026-session-1-result-update-check-download-steps-and-cut-off-details</loc>
+    <lastmod>2026-02-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://thebharatmirror.com/afghanistan-vs-uae-live-streaming-t20-world-cup-2026-when-where-to-watch-afg-vs-uae-coverage</loc>
+    <lastmod>2026-02-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://thebharatmirror.com/ai-impact-summit-2026-begins-today-pm-modi-to-inaugurate-india-ai-impact-expo</loc>
+    <lastmod>2026-02-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://thebharatmirror.com/surya-grahan-2026-india-date-and-time-will-annular-solar-eclipse-be-visible-in-india-will-sutak-kaal-be-applicable</loc>
+    <lastmod>2026-02-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://thebharatmirror.com/veteran-odia-singer-geeta-patnaik-dies-at-73</loc>
+    <lastmod>2026-02-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://thebharatmirror.com/us-navy-intercepts-sanctioned-oil-tanker-veronica-iii-in-indian-ocean</loc>
+    <lastmod>2026-02-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://thebharatmirror.com/hello-world</loc>
+    <lastmod>2026-02-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>

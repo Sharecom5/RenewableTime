@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /admin/
+Disallow: /private/
+
+Sitemap: https://thebharatmirror.com/sitemap.xml
+Sitemap: https://thebharatmirror.com/news-sitemap.xml

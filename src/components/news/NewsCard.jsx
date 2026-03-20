@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import Link from 'next/link';
 import clsx from 'clsx';
 import PropTypes from 'prop-types';
 
@@ -7,7 +7,11 @@ const NewsCard = ({ post, variant = 'default', className = '' }) => {
     const postId = post._id || post.id;
     const postSlug = post.slug || postId;
     const imageUrl = post.image?.url || post.image;
-    const formattedDate = post.publishedAt ? new Date(post.publishedAt).toLocaleDateString() : post.date;
+    const formattedDate = post.publishedAt ? new Date(post.publishedAt).toLocaleDateString('en-IN', {
+        day: 'numeric',
+        month: 'short',
+        year: 'numeric'
+    }) : post.date;
 
     // Variant Styles
     const isLead = variant === 'lead';
@@ -18,33 +22,39 @@ const NewsCard = ({ post, variant = 'default', className = '' }) => {
 
     if (isTextOnly) {
         return (
-            <div className={clsx("group border-b border-gray-100 dark:border-gray-800 py-3 last:border-0 bg-white dark:bg-transparent", className)}>
-                <Link to={`/category/${post.category?.toLowerCase()}`} className="text-[9px] font-bold text-brand-red uppercase tracking-wider mb-1 block hover:underline">
+            <div className={clsx("group border-b border-gray-100 dark:border-white/10 py-4 last:border-0", className)}>
+                <Link href={`/${post.category?.toLowerCase()}`} className="text-[10px] font-black text-brand-red uppercase tracking-widest mb-1.5 block hover:underline">
                     {post.category}
                 </Link>
-                <Link to={`/news/${postSlug}`}>
-                    <h3 className="font-serif font-bold text-base text-gray-900 dark:text-gray-100 leading-tight group-hover:text-brand-red transition-colors">
+                <Link href={`/${postSlug}`}>
+                    <h3 className="font-serif font-black text-lg text-gray-900 dark:text-gray-100 leading-[1.15] group-hover:text-brand-red transition-all duration-300">
                         {post.title}
                     </h3>
                 </Link>
+                <div className="mt-2 text-[10px] text-gray-500 font-bold uppercase tracking-wider">{formattedDate}</div>
             </div>
         );
     }
 
     if (isSidebar) {
         return (
-            <div className={clsx("group flex gap-3 border-b border-gray-100 dark:border-gray-800 py-3 last:border-0 bg-white dark:bg-transparent", className)}>
-                <div className="flex-1 w-0"> {/* w-0 forces flex child to shrink properly */}
-                    <Link to={`/news/${postSlug}`}>
+            <div className={clsx("group flex gap-4 py-4 border-b border-gray-100 dark:border-white/5 last:border-0", className)}>
+                <div className="flex-1 min-w-0">
+                    <Link href={`/${postSlug}`}>
                         <h4 className="font-serif font-bold text-sm text-gray-900 dark:text-white leading-snug group-hover:text-brand-red transition-colors line-clamp-2">
                             {post.title}
                         </h4>
                     </Link>
-                    <span className="text-[10px] text-gray-400 mt-1 block">{formattedDate}</span>
+                    <span className="text-[10px] text-gray-500 mt-2 block font-sans font-bold uppercase tracking-wider">{formattedDate}</span>
                 </div>
                 {imageUrl && (
-                    <Link to={`/news/${postSlug}`} className="w-20 h-16 flex-shrink-0 overflow-hidden rounded-sm bg-gray-100">
-                        <img src={imageUrl} alt={post.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+                    <Link href={`/${postSlug}`} className="w-20 h-20 flex-shrink-0 overflow-hidden rounded-lg bg-gray-100 dark:bg-gray-800 news-image-container shadow-sm">
+                        <img
+                            src={imageUrl}
+                            alt={post.title}
+                            loading="lazy"
+                            className="w-full h-full object-cover"
+                        />
                     </Link>
                 )}
             </div>
@@ -53,79 +63,79 @@ const NewsCard = ({ post, variant = 'default', className = '' }) => {
 
     if (isHorizontal) {
         return (
-            <div className={clsx("group flex gap-4 border-b border-gray-200 dark:border-gray-800 pb-4 mb-4 items-start bg-white dark:bg-transparent", className)}>
+            <div className={clsx("group flex flex-col md:flex-row gap-6 mb-8 items-start animate-fade-in", className)}>
                 {imageUrl && (
-                    <Link to={`/news/${postSlug}`} className="w-1/3 aspect-[4/3] overflow-hidden rounded-sm flex-shrink-0 bg-gray-100">
-                        <img src={imageUrl} alt={post.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+                    <Link href={`/${postSlug}`} className="w-full md:w-[40%] aspect-[16/10] overflow-hidden rounded-2xl flex-shrink-0 bg-gray-100 dark:bg-gray-800 news-image-container shadow-lg">
+                        <img
+                            src={imageUrl}
+                            alt={post.title}
+                            loading="lazy"
+                            className="w-full h-full object-cover"
+                        />
                     </Link>
                 )}
-                <div className="flex-1 w-0">
-                    <Link to={`/category/${post.category?.toLowerCase()}`} className="text-[10px] font-bold text-brand-red uppercase tracking-wider mb-1 block">
+                <div className="flex-1 min-w-0 py-2">
+                    <Link href={`/${post.category?.toLowerCase()}`} className="badge-red mb-3 inline-block">
                         {post.category}
                     </Link>
-                    <Link to={`/news/${postSlug}`}>
-                        <h3 className="font-serif font-bold text-lg md:text-xl text-gray-900 dark:text-gray-100 leading-tight mb-2 group-hover:text-brand-red transition-colors line-clamp-2">
+                    <Link href={`/${postSlug}`}>
+                        <h3 className="font-serif font-black text-2xl md:text-3xl text-gray-900 dark:text-gray-100 leading-[1.1] mb-3 group-hover:text-brand-red transition-all duration-300">
                             {post.title}
                         </h3>
                     </Link>
-                    <p className="text-sm text-gray-600 dark:text-gray-400 line-clamp-2 leading-relaxed font-sans">
+                    <p className="text-gray-600 dark:text-gray-400 line-clamp-3 leading-relaxed font-sans mb-4 text-sm md:text-base">
                         {post.excerpt}
                     </p>
-                    <span className="text-[10px] text-gray-400 mt-2 block font-sans">{formattedDate}</span>
+                    <div className="flex items-center gap-3 text-[10px] font-bold uppercase tracking-widest text-gray-500">
+                        <span>{formattedDate}</span>
+                        <span className="w-1 h-1 bg-gray-300 rounded-full"></span>
+                        <span className="text-brand-red">{post.author}</span>
+                    </div>
                 </div>
             </div>
         );
     }
 
-    // Default & Lead & Compact (Vertical Layouts)
     return (
         <div className={clsx(
-            "group flex flex-col bg-white dark:bg-transparent transition-all duration-300",
-            !isCompact && "border-b border-gray-200 dark:border-gray-800 pb-4",
+            "group flex flex-col bg-white dark:bg-[#151515] p-4 rounded-3xl border border-gray-100 dark:border-white/5 transition-all duration-500 hover:shadow-2xl hover:shadow-gray-200 dark:hover:shadow-black/50 animate-fade-in",
             className
         )}>
             {imageUrl && (
-                <Link to={`/news/${postSlug}`} className={clsx("block overflow-hidden rounded-sm mb-3 relative bg-gray-100", isLead ? "aspect-[16/9]" : "aspect-[3/2]")}>
+                <Link href={`/${postSlug}`} className={clsx("block overflow-hidden rounded-2xl mb-5 relative bg-gray-100 dark:bg-gray-800 news-image-container shadow-md", isLead ? "aspect-[16/9]" : "aspect-[3/2]")}>
                     <img
                         src={imageUrl}
                         alt={post.title}
-                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                        fetchPriority={isLead ? "high" : "auto"}
+                        loading={isLead ? "eager" : "lazy"}
+                        className="w-full h-full object-cover"
                     />
-                    {isLead && (
-                        <div className="absolute bottom-0 left-0 bg-gradient-to-t from-black/80 to-transparent w-full p-4 pt-12">
-                            <span className="bg-brand-red text-white text-[10px] font-bold px-2 py-0.5 uppercase tracking-wide inline-block mb-2">
-                                {post.category}
-                            </span>
-                        </div>
-                    )}
+                    <div className="absolute top-4 left-4">
+                        <span className="badge-red shadow-lg">
+                            {post.category}
+                        </span>
+                    </div>
                 </Link>
             )}
 
-            <div className="flex flex-col flex-grow">
-                {!isLead && (
-                    <Link to={`/category/${post.category?.toLowerCase()}`} className="text-[10px] font-bold text-brand-red uppercase tracking-wider mb-1 block hover:underline">
-                        {post.category}
-                    </Link>
-                )}
-
-                <Link to={`/news/${postSlug}`}>
+            <div className="flex flex-col flex-grow px-2">
+                <Link href={`/${postSlug}`}>
                     <h3 className={clsx(
-                        "font-serif font-bold text-gray-900 dark:text-white mb-2 leading-tight hover:text-brand-red transition-colors line-clamp-3",
-                        isLead ? "text-2xl md:text-3xl" : "text-lg"
+                        "font-serif font-black text-gray-900 dark:text-white mb-3 leading-[1.15] hover:text-brand-red transition-all duration-300",
+                        isLead ? "text-3xl md:text-4xl" : "text-xl"
                     )}>
                         {post.title}
                     </h3>
                 </Link>
 
-                {(!isCompact || isLead) && (
-                    <p className="text-gray-600 dark:text-gray-400 text-sm line-clamp-3 mb-3 leading-relaxed font-sans">
-                        {post.excerpt}
-                    </p>
-                )}
+                <p className="text-gray-600 dark:text-gray-400 text-sm line-clamp-3 mb-5 leading-relaxed font-sans">
+                    {post.excerpt}
+                </p>
 
-                <span className="text-[10px] text-gray-400 mt-auto font-sans font-bold uppercase tracking-wide">
-                    {post.author} • {formattedDate}
-                </span>
+                <div className="mt-auto flex items-center justify-between border-t border-gray-50 dark:border-white/5 pt-4 text-[10px] font-black uppercase tracking-widest text-gray-500">
+                    <span>{formattedDate}</span>
+                    <span className="text-brand-red">{post.author}</span>
+                </div>
             </div>
         </div>
     );

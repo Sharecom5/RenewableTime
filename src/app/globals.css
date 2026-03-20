@@ -1,0 +1,107 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --brand-red: #c53030;
+  --dark-bg: #0a0a0a;
+  --card-bg: #ffffff;
+  --card-bg-dark: #151515;
+}
+
+body {
+  font-family: 'Lato', sans-serif;
+  @apply bg-gray-50 text-gray-900 leading-relaxed antialiased;
+}
+
+.dark body {
+  @apply bg-[#0a0a0a] text-gray-100;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-serif {
+  font-family: 'Playfair Display', serif;
+  @apply tracking-tight;
+}
+
+/* Premium Layout Utilities */
+@layer components {
+  .news-container {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  .glass-header {
+    @apply sticky top-0 z-50 backdrop-blur-md bg-white/80 dark:bg-black/80 border-b border-gray-200 dark:border-white/10;
+  }
+
+  .premium-card {
+    @apply bg-white dark:bg-[#151515] rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500 border border-gray-100 dark:border-white/5;
+  }
+
+  .badge-red {
+    @apply bg-[#c53030] text-white text-[10px] font-black uppercase tracking-widest px-2 py-0.5 rounded-sm;
+  }
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.8s ease-out forwards;
+}
+
+/* Marquee for Market Ticker */
+.animate-marquee {
+  animation: marquee 30s linear infinite;
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-gray-300 dark:bg-gray-800 rounded-full;
+}
+
+/* News Image Hover */
+.news-image-container {
+  @apply relative overflow-hidden;
+}
+
+.news-image-container img {
+  @apply transition-transform duration-700 ease-out;
+}
+
+.news-image-container:hover img {
+  @apply scale-105;
+}

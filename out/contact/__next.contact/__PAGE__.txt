@@ -1,0 +1,9 @@
+1:"$Sreact.fragment"
+2:I[79083,["/_next/static/chunks/806f6b626cacbd8d.js","/_next/static/chunks/b6cec3ae41d56540.js"],"ClientPageRoot"]
+3:I[55277,["/_next/static/chunks/e100c7d50fee1613.js","/_next/static/chunks/20d259f62a81deb3.js"],"default"]
+6:I[88692,["/_next/static/chunks/806f6b626cacbd8d.js","/_next/static/chunks/b6cec3ae41d56540.js"],"OutletBoundary"]
+7:"$Sreact.suspense"
+0:{"buildId":"2in-0pCjI6MSdKkxJjF-j","rsc":["$","$1","c",{"children":[["$","$L2",null,{"Component":"$3","serverProvidedParams":{"searchParams":{},"params":{},"promises":["$@4","$@5"]}}],[["$","script","script-0",{"src":"/_next/static/chunks/20d259f62a81deb3.js","async":true}]],["$","$L6",null,{"children":["$","$7",null,{"name":"Next.MetadataOutlet","children":"$@8"}]}]]}],"loading":null,"isPartial":false}
+4:{}
+5:"$0:rsc:props:children:0:props:serverProvidedParams:params"
+8:null

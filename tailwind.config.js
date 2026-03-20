@@ -22,7 +22,7 @@ export default {
         'subtle': '0 2px 4px rgba(0,0,0,0.05)',
       },
       animation: {
-        marquee: 'marquee 60s linear infinite',
+        marquee: 'marquee 25s linear infinite',
       },
       keyframes: {
         marquee: {

@@ -1,44 +1,25 @@
+'use client';
 import React, { useState, useEffect } from 'react';
 import PropTypes from 'prop-types';
-import { adService, settingsService } from '../../services/api';
+
+const ADS_CONFIG = {
+    'top-banner': [{ imageUrl: 'https://images.unsplash.com/photo-1614850523296-d8c1af93d400?q=80&w=1200&h=200', targetUrl: '#', altText: 'Premium News Subscription' }],
+    'mid-content': [{ imageUrl: 'https://images.unsplash.com/photo-1557683311-eac922347aa1?q=80&w=1200&h=200', targetUrl: '#', altText: 'Business Insights' }],
+    'sidebar': [{ imageUrl: 'https://images.unsplash.com/photo-1557682250-33bd709cbe85?q=80&w=300&h=250', targetUrl: '#', altText: 'Tech gadgets' }],
+    'default': [{ imageUrl: 'https://images.unsplash.com/photo-1614850523296-d8c1af93d400?q=80&w=1200&h=200', targetUrl: '#', altText: 'The Bharat Mirror' }]
+};
 
 const AdBanner = ({ size = 'rectangle', position, className = '' }) => {
     const [ad, setAd] = useState(null);
     const [loading, setLoading] = useState(true);
-    const [adsEnabled, setAdsEnabled] = useState(true);
 
     useEffect(() => {
-        const fetchData = async () => {
-            try {
-                // Fetch settings and ads in parallel
-                const [settingsRes, adsRes] = await Promise.all([
-                    settingsService.get(),
-                    adService.getAll(position)
-                ]);
-
-                const enabled = settingsRes.data.adsEnabled !== false;
-                setAdsEnabled(enabled);
-
-                if (!enabled) {
-                    setLoading(false);
-                    return;
-                }
-
-                const ads = adsRes.data;
-
-                // Pick a random ad from the list (already filtered by position in backend)
-                if (ads.length > 0) {
-                    const randomAd = ads[Math.floor(Math.random() * ads.length)];
-                    setAd(randomAd);
-                }
-            } catch (err) {
-                console.error('Failed to load ad or settings', err);
-            } finally {
-                setLoading(false);
-            }
-        };
-
-        fetchData();
+        const ads = ADS_CONFIG[position] || ADS_CONFIG['default'];
+        if (ads.length > 0) {
+            const randomAd = ads[Math.floor(Math.random() * ads.length)];
+            setAd(randomAd);
+        }
+        setLoading(false);
     }, [position]);
 
     const getSizeClasses = () => {
@@ -70,28 +51,15 @@ const AdBanner = ({ size = 'rectangle', position, className = '' }) => {
         }
     };
 
-    if (!adsEnabled) return null;
+    if (loading) return null;
 
-    if (loading) {
-        return (
-            <div className={`${getContainerStyles()} ${className}`}>
-                <div className={`bg-gray-100 dark:bg-gray-800 animate-pulse ${getSizeClasses()} mx-auto rounded-lg flex items-center justify-center`}>
-                    <span className="text-[10px] text-gray-400 font-bold uppercase tracking-widest">Ad Loading...</span>
-                </div>
-            </div>
-        );
-    }
-
-    if (ad && adsEnabled) {
-
-
+    if (ad) {
         return (
             <div className={`${getContainerStyles()} ${className} relative group`}>
                 <div className="flex flex-col gap-1 items-center relative">
                     <span className="text-[8px] font-black uppercase tracking-widest text-gray-400">Advertisement</span>
-
                     <a
-                        href={ad.targetUrl.startsWith('http') ? ad.targetUrl : `https://${ad.targetUrl}`}
+                        href={ad.targetUrl}
                         target="_blank"
                         rel="noopener noreferrer"
                         className={`block overflow-hidden rounded-lg shadow-sm hover:shadow-md transition-all duration-300 transform hover:scale-[1.01] ${getSizeClasses()} mx-auto bg-white dark:bg-gray-800`}
@@ -107,7 +75,6 @@ const AdBanner = ({ size = 'rectangle', position, className = '' }) => {
         );
     }
 
-    // Return null if no ad found to collapse space
     return null;
 };
 

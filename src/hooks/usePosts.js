@@ -11,11 +11,12 @@ const usePosts = (category) => {
         const fetchPosts = async () => {
             try {
                 setLoading(true);
+                // category here might be a slug or ID, WordPress expects ID for 'categories' param
                 const response = await postService.getAll(category);
                 setPosts(normalizeWpPosts(response.data));
                 setError(null);
             } catch (err) {
-                console.error("Error fetching posts:", err);
+                console.error("Error fetching posts from WordPress:", err);
                 setError(err.message);
             } finally {
                 setLoading(false);
